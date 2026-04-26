@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Driver Drowsiness Detection System - Detects drowsiness even with sunglasses using yawning and head nodding analysis">
+    <title>Driver Drowsiness Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <div>
+                    <h1>DrowsiGuard AI</h1>
+                    <p class="subtitle">Sunglasses-Robust Driver Safety System</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-info" id="modelBadge">Model: Loading...</span>
+                <span class="badge badge-secondary" id="fpsBadge">FPS: --</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <!-- Top Row: Video + Status -->
+        <div class="top-row">
+            <!-- Video Panel -->
+            <section class="card video-card" id="videoCard">
+                <div class="card-header">
+                    <h2>📹 Live Detection</h2>
+                    <div class="video-controls">
+                        <select id="videoSourceSelect" class="select-control">
+                            <option value="">Select Video Source</option>
+                            <option value="webcam">🎥 Webcam</option>
+                        </select>
+                        <button class="btn btn-primary" id="startBtn" onclick="startVideo()">▶ Start</button>
+                        <button class="btn btn-danger" id="stopBtn" onclick="stopVideo()">⏹ Stop</button>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <img id="videoFeed" src="/video_feed" alt="Video Feed">
+                    <div class="video-overlay" id="videoOverlay">
+                        <span>Select a video source to begin</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Panel -->
+            <section class="status-panel">
+                <!-- Main Status -->
+                <div class="card status-card" id="statusCard">
+                    <div class="status-indicator" id="statusIndicator">
+                        <div class="status-circle" id="statusCircle">
+                            <span class="status-icon" id="statusIcon">✓</span>
+                        </div>
+                        <h2 class="status-text" id="statusText">ALERT</h2>
+                        <p class="status-subtitle" id="statusSubtitle">Driver appears awake and attentive</p>
+                    </div>
+                    <div class="score-bar-container">
+                        <label>Drowsiness Score</label>
+                        <div class="score-bar">
+                            <div class="score-fill" id="scoreFill" style="width: 0%"></div>
+                        </div>
+                        <span class="score-value" id="scoreValue">0.00</span>
+                    </div>
+                </div>
+
+                <!-- Channel Scores -->
+                <div class="card channels-card">
+                    <h3>🔀 Detection Channels</h3>
+                    <div class="channel-grid">
+                        <!-- CNN Channel -->
+                        <div class="channel" id="channelCNN">
+                            <div class="channel-icon">🧠</div>
+                            <div class="channel-info">
+                                <span class="channel-name">CNN Visual</span>
+                                <div class="channel-bar">
+                                    <div class="channel-fill" id="cnnFill" style="width: 0%"></div>
+                                </div>
+                                <span class="channel-value" id="cnnValue">0.00</span>
+                            </div>
+                        </div>
+                        <!-- Yawn Channel -->
+                        <div class="channel" id="channelYawn">
+                            <div class="channel-icon">👄</div>
+                            <div class="channel-info">
+                                <span class="channel-name">Yawning (MAR)</span>
+                                <div class="channel-bar">
+                                    <div class="channel-fill yawn-fill" id="yawnFill" style="width: 0%"></div>
+                                </div>
+                                <span class="channel-value" id="yawnValue">0.00</span>
+                            </div>
+                        </div>
+                        <!-- Head Channel -->
+                        <div class="channel" id="channelHead">
+                            <div class="channel-icon">🔽</div>
+                            <div class="channel-info">
+                                <span class="channel-name">Head Nodding</span>
+                                <div class="channel-bar">
+                                    <div class="channel-fill head-fill" id="headFill" style="width: 0%"></div>
+                                </div>
+                                <span class="channel-value" id="headValue">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Gauges -->
+                <div class="card gauges-card">
+                    <h3>📊 Live Features</h3>
+                    <div class="gauge-grid">
+                        <div class="gauge">
+                            <span class="gauge-label">MAR</span>
+                            <span class="gauge-value" id="marGauge">0.00</span>
+                            <span class="gauge-status" id="marStatus">Normal</span>
+                        </div>
+                        <div class="gauge">
+                            <span class="gauge-label">Head Pitch</span>
+                            <span class="gauge-value" id="pitchGauge">0.0°</span>
+                            <span class="gauge-status" id="pitchStatus">Upright</span>
+                        </div>
+                        <div class="gauge">
+                            <span class="gauge-label">Yawns/60s</span>
+                            <span class="gauge-value" id="yawnCountGauge">0</span>
+                            <span class="gauge-status" id="yawnCountStatus">Normal</span>
+                        </div>
+                        <div class="gauge">
+                            <span class="gauge-label">Alerts</span>
+                            <span class="gauge-value" id="alertCountGauge">0</span>
+                            <span class="gauge-status" id="alertCountStatus">None</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Row: Charts + Info -->
+        <div class="bottom-row">
+            <!-- Training Performance Charts -->
+            <section class="card chart-card">
+                <h3>📈 Model Performance</h3>
+                <div class="chart-container">
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card chart-card">
+                <h3>📉 Training Loss</h3>
+                <div class="chart-container">
+                    <canvas id="lossChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Model Info -->
+            <section class="card info-card">
+                <h3>🏗️ System Architecture</h3>
+                <div class="info-content">
+                    <div class="info-item">
+                        <span class="info-label">Model</span>
+                        <span class="info-value">MobileNetV2 + Custom Head</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Input Size</span>
+                        <span class="info-value">224 × 224 × 3</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Detection Mode</span>
+                        <span class="info-value">Multi-Modal Fusion</span>
+                    </div>
+                    <div class="info-item highlight">
+                        <span class="info-label">🕶️ Sunglasses</span>
+                        <span class="info-value success">Supported ✓</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Channel 1</span>
+                        <span class="info-value">CNN Visual (40%)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Channel 2</span>
+                        <span class="info-value">Yawning/MAR (35%)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Channel 3</span>
+                        <span class="info-value">Head Pose (25%)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Dataset</span>
+                        <span class="info-value" id="datasetInfo">NTHU DDD</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Accuracy</span>
+                        <span class="info-value" id="accuracyInfo">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">F1 Score</span>
+                        <span class="info-value" id="f1Info">--</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="how-it-works">
+            <section class="card full-width-card">
+                <h3>🕶️ How It Works — Sunglasses-Robust Detection</h3>
+                <div class="how-grid">
+                    <div class="how-item">
+                        <div class="how-icon problem">👁️</div>
+                        <h4>The Problem</h4>
+                        <p>Traditional systems use <strong>Eye Aspect Ratio (EAR)</strong> to detect drowsiness. When sunglasses are worn, eyes are completely hidden and these methods <strong>fail 100%</strong>.</p>
+                    </div>
+                    <div class="how-item">
+                        <div class="how-icon solution1">👄</div>
+                        <h4>Solution: Yawning Detection</h4>
+                        <p>We use <strong>MediaPipe Face Mesh</strong> to track mouth landmarks and calculate the <strong>Mouth Aspect Ratio (MAR)</strong>. A wide mouth opening (MAR > 0.6) indicates yawning — fully visible even with sunglasses!</p>
+                    </div>
+                    <div class="how-item">
+                        <div class="how-icon solution2">🔽</div>
+                        <h4>Solution: Head Nodding</h4>
+                        <p>Using <strong>3D head pose estimation</strong> (solvePnP), we track head pitch angles. When the head drops forward (> 15°) repeatedly, it indicates drowsy nodding — works regardless of eyewear!</p>
+                    </div>
+                    <div class="how-item">
+                        <div class="how-icon solution3">🧠</div>
+                        <h4>Solution: CNN Learning</h4>
+                        <p>Our CNN is trained on the NTHU dataset which includes <strong>sunglasses scenarios</strong>. The model learns non-eye patterns: jaw relaxation, facial slouching, and overall drowsy appearance.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Alert Sound (hidden) -->
+    <audio id="alertSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRl9vT19teleXRhdmVmbXQgAAAAAAAA" type="audio/wav">
+    </audio>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

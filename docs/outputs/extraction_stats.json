@@ -1,0 +1,20 @@
+{
+  "drowsy": 76336,
+  "non_drowsy": 71326,
+  "videos_processed": 130,
+  "total_videos": 130,
+  "scenarios": {
+    "sunglasses": {
+      "drowsy": 48223,
+      "non_drowsy": 44724
+    },
+    "night_noglasses": {
+      "drowsy": 13514,
+      "non_drowsy": 11096
+    },
+    "nightglasses": {
+      "drowsy": 14599,
+      "non_drowsy": 15506
+    }
+  }
+}
