@@ -13,16 +13,44 @@
 <header class="top">
   <div class="brand"><span class="logo">◉</span> DrowsiGuard <small>AI</small></div>
   <nav>
-    <a href="#demo">Live demo</a><a href="#how">How it works</a>
+    <a href="#demo">Live demo</a><a href="#features">Features</a><a href="#how">How it works</a>
     <a class="ghost" href="https://github.com/ashwinder-bot/sunglasses-driver-drowsiness" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 </header>
 
-<section class="hero">
-  <p class="pill">Runs 100% in your browser · no video is uploaded</p>
-  <h1>Catch drowsiness <span class="grad">before it becomes an accident</span></h1>
-  <p class="sub">A multi-channel detector fusing eye closure, yawning (mouth aspect ratio) and head-nod pose. Drop the eye channel with Sunglasses mode and it keeps working when the eyes are hidden.</p>
-  <a class="btn primary" href="#demo">Try it live ↓</a>
+<section class="hero2">
+  <div class="hcopy">
+    <p class="pill">Runs 100% in your browser · no video is uploaded</p>
+    <h1>Catch drowsiness <span class="grad">before it becomes an accident</span></h1>
+    <p class="sub">DrowsiGuard fuses eye closure, yawning and head-nod signals into one live drowsiness score, and keeps working when the driver wears sunglasses.</p>
+    <div class="cta"><a class="btn primary big" href="#demo">Try the live demo ↓</a><a class="btn ghost big" href="#how">How it works</a></div>
+    <ul class="trust"><li>✓ No sign-up</li><li>✓ No install</li><li>✓ Private by design</li></ul>
+  </div>
+  <div class="hvis" aria-hidden="true">
+    <svg viewBox="0 0 320 360" class="face">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      <ellipse cx="160" cy="180" rx="105" ry="140" fill="none" stroke="url(#g)" stroke-width="2" opacity=".5"/>
+      <g class="brackets" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M40 70v-30h30M280 70v-30h-30M40 290v30h30M280 290v30h-30"/></g>
+      <g class="eyes" fill="#22d3ee"><circle cx="118" cy="150" r="3"/><circle cx="130" cy="144" r="3"/><circle cx="144" cy="144" r="3"/><circle cx="154" cy="150" r="3"/><circle cx="144" cy="156" r="3"/><circle cx="130" cy="156" r="3"/>
+        <circle cx="186" cy="150" r="3"/><circle cx="196" cy="144" r="3"/><circle cx="210" cy="144" r="3"/><circle cx="222" cy="150" r="3"/><circle cx="210" cy="156" r="3"/><circle cx="196" cy="156" r="3"/></g>
+      <g class="shades" opacity=".0"><rect x="104" y="138" width="62" height="28" rx="12" fill="#0b0f1d" stroke="#ffffff55"/><rect x="174" y="138" width="62" height="28" rx="12" fill="#0b0f1d" stroke="#ffffff55"/></g>
+      <path d="M160 160v40" stroke="#ffffff22"/>
+      <g class="mouth" fill="#7c5cff"><circle cx="128" cy="240" r="3"/><circle cx="192" cy="240" r="3"/><circle cx="144" cy="232" r="3"/><circle cx="160" cy="230" r="3"/><circle cx="176" cy="232" r="3"/><circle cx="144" cy="250" r="3"/><circle cx="160" cy="252" r="3"/><circle cx="176" cy="250" r="3"/></g>
+      <rect class="scan" x="45" y="60" width="230" height="3" fill="url(#g)" opacity=".7"/>
+    </svg>
+    <div class="chip c1">👁 Eye closure <b>12%</b></div>
+    <div class="chip c2">🥱 MAR <b>0.31</b></div>
+    <div class="chip c3">🙇 Head Δ <b>4°</b></div>
+    <div class="chip c4 ok">● Alert · score <b>18</b></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><b>478</b><span>facial landmarks tracked</span></div>
+  <div><b>3</b><span>fused detection channels</span></div>
+  <div><b>0</b><span>bytes of video uploaded</span></div>
+  <div><b>Live</b><span>real-time, on-device inference</span></div>
 </section>
 
 <section id="demo" class="demo">
@@ -68,15 +96,41 @@
   </aside>
 </section>
 
+<section class="feat" id="features">
+  <h2>Everything you need to spot fatigue early</h2>
+  <div class="grid3">
+    <div class="card"><div class="ico">👁</div><h3>Eye closure (PERCLOS)</h3><p>Eye aspect ratio tracked over a 10-second window; the share of time the eyes are closed drives the score.</p></div>
+    <div class="card"><div class="ico">🥱</div><h3>Yawn detection</h3><p>Mouth aspect ratio spikes held for 0.7 s count as yawns. Frequent yawning in a minute raises the alert level.</p></div>
+    <div class="card"><div class="ico">🙇</div><h3>Head-nod tracking</h3><p>3D head pose from the face transform. Sustained pitch deviation from your calibrated baseline counts as a nod.</p></div>
+    <div class="card"><div class="ico">🕶</div><h3>Sunglasses mode</h3><p>Eyes hidden? Switch off the eye channel; the yawn and head channels are re-weighted so detection continues.</p></div>
+    <div class="card"><div class="ico">🔔</div><h3>Alarm &amp; thresholds</h3><p>Audible alarm after one second of sustained drowsiness, with adjustable alert and yawn thresholds.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3>Private by design</h3><p>Everything runs on your device through WebAssembly. Nothing is recorded, stored or sent anywhere.</p></div>
+  </div>
+</section>
+
 <section id="how" class="how">
   <h2>How it works</h2>
-  <div class="grid3">
-    <div class="card"><h3>1 · Landmarks</h3><p>MediaPipe Face Landmarker tracks 478 facial points and a 3D head pose at real-time speed, on-device through WebAssembly.</p></div>
-    <div class="card"><h3>2 · Three channels</h3><p><b>Eyes:</b> eye aspect ratio → % of time closed (PERCLOS). <b>Mouth:</b> MAR spikes held for several frames count as yawns. <b>Head:</b> sustained pitch deviation counts as a nod.</p></div>
-    <div class="card"><h3>3 · Weighted fusion</h3><p>Channel scores are fused with weights from the Python pipeline (0.40 / 0.35 / 0.25). In Sunglasses mode the eye channel is dropped and the others are renormalised.</p></div>
+  <div class="pipe">
+    <div class="step"><i>1</i><h3>Landmarks</h3><p>MediaPipe Face Landmarker finds 478 facial points and head pose every frame.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><i>2</i><h3>Three channels</h3><p>Eye closure, yawning and head nodding are measured independently.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><i>3</i><h3>Weighted fusion</h3><p>Scores are fused with weights 0.40 / 0.35 / 0.25 from the Python pipeline.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><i>4</i><h3>Alert</h3><p>One second above the threshold triggers a visual and audible warning.</p></div>
   </div>
-  <p class="note"><b>About this demo:</b> it is a browser re-implementation of the geometric channels of the <a href="https://github.com/ashwinder-bot/sunglasses-driver-drowsiness" target="_blank" rel="noopener">DrowsiGuard</a> project (Python · TensorFlow · OpenCV · MediaPipe · Flask). The CNN channel runs only in the full Python pipeline. This is a student research prototype, <b>not a safety device</b>; never rely on it while driving.</p>
 </section>
+
+<section class="faq">
+  <h2>Questions</h2>
+  <details><summary>Is my video recorded or uploaded?</summary><p>No. The camera frames are processed in your browser tab and discarded. There is no server receiving video.</p></details>
+  <details><summary>Does it work with sunglasses?</summary><p>Turn on Sunglasses mode: the eye channel is dropped and the mouth and head channels carry the decision. Accuracy in this mode has not been formally benchmarked.</p></details>
+  <details><summary>Is this safe to rely on while driving?</summary><p>No. This is a student research prototype. Never rely on it for safety; pull over and rest when you feel tired.</p></details>
+  <details><summary>What is the CNN channel?</summary><p>The full Python project (TensorFlow, OpenCV, Flask) adds a CNN trained on the NTHU driver drowsiness dataset. It is still being tuned, so this browser demo uses the geometric channels only.</p></details>
+</section>
+
+<section class="endcta"><h2>See it on your own face</h2><p>Takes ten seconds. Nothing leaves your device.</p><a class="btn primary big" href="#demo">Start the demo ↑</a>
+<p class="note"><b>Note:</b> a student research prototype of <a href="https://github.com/ashwinder-bot/sunglasses-driver-drowsiness" target="_blank" rel="noopener">DrowsiGuard</a>, not a safety device.</p></section>
 
 <footer>Built by Ashwinder Singh · <a href="https://github.com/ashwinder-bot" target="_blank" rel="noopener">GitHub</a></footer>
 <script type="module" src="app.js"></script>
