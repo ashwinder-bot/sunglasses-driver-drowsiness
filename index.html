@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrowsiGuard — Live driver drowsiness detection in your browser</title>
+<meta name="description" content="Real-time drowsiness detection from your webcam using mouth-aspect-ratio, eye closure and head-pose channels. Runs entirely in your browser; no video is uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand"><span class="logo">◉</span> DrowsiGuard <small>AI</small></div>
+  <nav>
+    <a href="#demo">Live demo</a><a href="#how">How it works</a>
+    <a class="ghost" href="https://github.com/ashwinder-bot/sunglasses-driver-drowsiness" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="pill">Runs 100% in your browser · no video is uploaded</p>
+  <h1>Catch drowsiness <span class="grad">before it becomes an accident</span></h1>
+  <p class="sub">A multi-channel detector fusing eye closure, yawning (mouth aspect ratio) and head-nod pose. Drop the eye channel with Sunglasses mode and it keeps working when the eyes are hidden.</p>
+  <a class="btn primary" href="#demo">Try it live ↓</a>
+</section>
+
+<section id="demo" class="demo">
+  <div class="stage card">
+    <div class="video-wrap">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="placeholder" class="placeholder">
+        <div class="ph-icon">📷</div>
+        <p>Allow camera access to start. Nothing leaves your device.</p>
+        <button id="start" class="btn primary">Start camera</button>
+        <label class="btn ghost">Use a video file<input id="file" type="file" accept="video/*" hidden></label>
+        <p id="loadmsg" class="muted small"></p>
+      </div>
+      <div id="alert" class="alert" role="alert" hidden>⚠ DROWSINESS DETECTED — take a break</div>
+      <div class="hud"><span id="status" class="status idle">● Idle</span><span id="fps" class="muted small">– fps</span></div>
+    </div>
+    <div class="bar">
+      <button id="stop" class="btn ghost" disabled>Stop</button>
+      <button id="calib" class="btn ghost" disabled title="Look straight ahead, then click">Calibrate head pose</button>
+      <label class="switch"><input id="sun" type="checkbox"><span></span> Sunglasses mode</label>
+      <label class="switch"><input id="sound" type="checkbox" checked><span></span> Alarm sound</label>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="card score">
+      <div class="gauge"><svg viewBox="0 0 120 70"><path class="track" d="M10 60 A50 50 0 0 1 110 60"/><path id="arc" class="arc" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/></svg>
+        <div class="gv"><b id="scoreV">0</b><span>drowsiness score</span></div></div>
+      <canvas id="chart" width="360" height="90"></canvas>
+    </div>
+    <div class="card chans">
+      <div class="ch" id="ch-eye"><div class="row"><span>👁 Eye closure (PERCLOS)</span><em id="v-eye">–</em></div><div class="meter"><i></i></div><small id="s-eye">EAR –</small></div>
+      <div class="ch" id="ch-yawn"><div class="row"><span>🥱 Yawning (MAR)</span><em id="v-yawn">–</em></div><div class="meter"><i></i></div><small id="s-yawn">MAR –</small></div>
+      <div class="ch" id="ch-head"><div class="row"><span>🙇 Head nodding</span><em id="v-head">–</em></div><div class="meter"><i></i></div><small id="s-head">Pitch Δ –</small></div>
+    </div>
+    <div class="card tune">
+      <div class="row"><span>Alert threshold</span><em id="thV">0.50</em></div>
+      <input id="th" type="range" min="0.2" max="0.9" step="0.05" value="0.5">
+      <div class="row"><span>Yawn MAR threshold</span><em id="marV">0.45</em></div>
+      <input id="marT" type="range" min="0.25" max="0.8" step="0.05" value="0.45">
+    </div>
+  </aside>
+</section>
+
+<section id="how" class="how">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div class="card"><h3>1 · Landmarks</h3><p>MediaPipe Face Landmarker tracks 478 facial points and a 3D head pose at real-time speed, on-device through WebAssembly.</p></div>
+    <div class="card"><h3>2 · Three channels</h3><p><b>Eyes:</b> eye aspect ratio → % of time closed (PERCLOS). <b>Mouth:</b> MAR spikes held for several frames count as yawns. <b>Head:</b> sustained pitch deviation counts as a nod.</p></div>
+    <div class="card"><h3>3 · Weighted fusion</h3><p>Channel scores are fused with weights from the Python pipeline (0.40 / 0.35 / 0.25). In Sunglasses mode the eye channel is dropped and the others are renormalised.</p></div>
+  </div>
+  <p class="note"><b>About this demo:</b> it is a browser re-implementation of the geometric channels of the <a href="https://github.com/ashwinder-bot/sunglasses-driver-drowsiness" target="_blank" rel="noopener">DrowsiGuard</a> project (Python · TensorFlow · OpenCV · MediaPipe · Flask). The CNN channel runs only in the full Python pipeline. This is a student research prototype, <b>not a safety device</b>; never rely on it while driving.</p>
+</section>
+
+<footer>Built by Ashwinder Singh · <a href="https://github.com/ashwinder-bot" target="_blank" rel="noopener">GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
